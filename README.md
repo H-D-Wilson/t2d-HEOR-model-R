@@ -1,6 +1,6 @@
 # Type 2 Diabetes: Cost-Effectiveness Model in R
 
-This is an extension to one of my previous projects titled "t2d-markov-model" (https://github.com/H-D-Wilson/t2d-markov-model) unlike the previous one, this project takes place in R it estimates the cost-effectiveness of adding the drug dapagliflozin a SGLT2 inhibitor, to the standard care of newly diagnosed type 2 diabetes (T2D) patients as the drug has been shown to have some theruputic effect, and is conducted from an NHS hospital-cost perspective. It adds to my previous work by adding costs, quality-adjusted life years (QALYs), a comparison of two different strategies to treat T2D, as well as one way probabilistic analysis and sensitivity analysis to boot.
+This is an extension to one of my previous projects titled "t2d-markov-model" (https://github.com/H-D-Wilson/t2d-markov-model) unlike the previous one, this project takes place in R it estimates the cost-effectiveness of adding the drug dapagliflozin a SGLT2 inhibitor, to the standard care of newly diagnosed type 2 diabetes (T2D) patients as the drug has been shown to have some theruputic effect, and is conducted from an NHS hospital-cost perspective. It adds to my previous work by adding costs, quality-adjusted life years (QALYs), a comparison of two different strategies to treat T2D, as well as one way sensitivity analysis and probablistic sensitivity analysis to boot.
 
 The  model is demonstration built from published sources, It is not a policy analysis. There are limitations  and are important considerations when interpreting the result.
 
@@ -13,7 +13,7 @@ The conclusion depends primarily on two variables: the macrovascular hazard rati
 ## Repository layout
 
 ```
-t2d-heor-model-r/
+t2d-HEOR-model-R/
 ├── R/
 │   ├── Markov_matrix.R    # the transition matrix and cohort trace; validated against the Python model
 │   ├── inputs.R           # this script reads and checks all inputs, inflates costs and builds base-case parameters
@@ -25,8 +25,8 @@ t2d-heor-model-r/
 ├── data/                  # all inputs CSVs, sources are included too (see below)
 ├── results/               # tables and figures written by the scripts
 ├── figures/               # contains the figures used in the README.md file
-├── LICENSE                # includes the details of which specifc licenses apply to the code and data
-└── renv.lock              # this contains all of the packages sued and there specifc versions as well as other supporting information
+├── LICENSE                # includes the details of which specific licenses apply to the code and data
+└── renv.lock              # this contains all of the packages used and there specific versions as well as other supporting information
 ```
 
 ## Reproducing the results
@@ -80,7 +80,7 @@ DKD components (2019/20 prices before inflation):
 
 | Component | Annual cost | Utility decrement | Source                                                                                       |
 |---|---|---|----------------------------------------------------------------------------------------------|
-| GFR 45 to 59 with macroalbuminuria | £346 | 0.030 | ASCEND costs; Keng(a) utilties; Keng(b) et al. (2022)                                        |
+| GFR 45 to 59 with macroalbuminuria | £346 | 0.030 | ASCEND costs; Keng(a), utilities; Keng(b) et al. (2022)                                      |
 | GFR 30 to 44 with albuminuria | £841 | 0.072 | as above                                                                                     |
 | GFR below 30, not on dialysis | £651 | 0.080 | as above                                                                                     |
 | Dialysis or transplant | £20,090 | 0.175 | ASCEND ESRD cost; Bagust and Beale (2005), with Kuo et al. (2021) as the lower value (0.148) |
@@ -96,7 +96,7 @@ DKD components (2019/20 prices before inflation):
 | 5% | £42 | 0.0052 | £7,953 |
 | 10% | £5 | 0.0054 | £999 |
 
-At year 9 the add-on arm has fewer people in each complication state (MVC 7.94% against 8.23%, DKD 0.60% against 1.11%, both 0.45% against 0.88%) and the same mortality (5.60% against 5.61%), because the model gives complications only a modest excess mortality is seen in patients with DKD complications, MVC complication mortality is no higher than the mortality of the uncomplicated state, and the add-on has no direct effect on death. The QALY gain therefore comes entirely from quality of life.
+At year 9 the add-on arm has fewer people in each complication state (MVC 7.94% against 8.23%, DKD 0.60% against 1.11%, both 0.45% against 0.88%) and the same mortality (5.60% against 5.61%), because in the transition probabilities excess mortality is seen in DKD complications modestly, MVC complication is absent of this (annual death probability 0.0061 vs 0.0064 in uncomplicated T2D), and the add-on has no direct effect on death. The QALY gain therefore comes entirely from quality of life.
 
 ### Drug price
 
@@ -138,9 +138,9 @@ The primary threshold is £35,000 per QALY, with £25,000 as an additional check
 - **Important to note that the costs are hospital costs exclusively.** Primary care, community care, background medication, dispensing fees and all other additional costs are excluded. These are largely common to both arms,however the drug's own dispensing cost is not in scope and is possibly as large as the drug itself.
 - **The MVC definition is classed as  ischaemic heart disease and stroke only**, following Kunina definition. Heart failure and amputation are excluded, although UKPDS 84 reports them as components of MVC.
 - **The Hazard ratios used come from trial composite endpoints** (MACE includes cardiovascular death; and the renal composite includes eGFR decline), these are then applied to model transitions that are defined differently. Cardiovascular death benefits seen in trials are not modelled in this pipeline.
-- **Transition probabilities are static annual values** they are converted from Kunina's age-dependent estimations, which ignore competing comorbidities and compounding variables such as ageing. There are no recovery transitions modelled either and no treatment effect on mortality, treatment only affects the uncomplicated and complicated states.
+- **Transition probabilities are static annual values** they are converted from Kunina's age-dependent estimations, which ignore competing comorbidities and compounding variables such as ageing. There are no recovery transitions modelled either and no treatment effect on mortality, treatment only affects the rates of entering MVC and DKD.
 - **Worth mentioning that the DKD state is simplified.** you see the dialysis part is assumed, patients do not progress through stages within DKD they are fixed, and the costs and decrements come from different studies to one another.
-- **Utilities** The utilities use the EQ-5D-3L UK tariff as of 2026, NICE now uses the 5L value set. Also, worthy to mention that the baseline comes from a Tobit model, so its constant is on a latent scale and may exaggerate the average utility. Utilities do not decline with age in reality they would, and the combined MVC + DKD state is assumed to be additive, this was done for practically but is likely an oversimplification.
+- **Utilities** The utilities use the EQ-5D-3L based values as of 2026, NICE now uses the 5L value set. Also, worthy to mention that the baseline comes from a Tobit model, so its constant is on a latent scale and may exaggerate the average utility. Utilities do not decline with age in reality they would, and the combined MVC + DKD state is assumed to be additive, this was done for practically but is likely an oversimplification.
 - **Cost and utility sources differ by country and date.** The transition dynamics are from Swedish registry data, the costs are English in origin, and the utility decrements are from UK and Taiwanese studies from points in time.
 - **Drug price and adherence.** The price is a snapshot, full adherence is an assumption, and adverse events and monitoring are not modelled in this instance.
 - **The QALY gain is small** about 0.005 per patient, so the result is quite sensitive to small changes in costs can sway this effect.
@@ -163,7 +163,7 @@ The primary threshold is £35,000 per QALY, with £25,000 as an additional check
 - Keng, M. J., Leal, J., Bowman, L., Armitage, J., Mihaylova, B., & ASCEND Study Collaborative Group (2022). Decrements in health-related quality of life associated with adverse events in people with diabetes. Diabetes, obesity & metabolism, 24(3), 530–538. https://doi.org/10.1111/dom.14610 (b)
 - Clarke, P., Gray, A. and Holman, R. (2002) Estimating utility values for health states of type 2 diabetic patients using the EQ-5D (UKPDS 62). *Medical Decision-Making*, 22(4), 340–349.
 - Bagust, A. and Beale, S. (2005) Modelling EuroQol health-related utility values for diabetes-related complications from CODE-2 data. *Health Economics*. 14, 217–230
-- Kuo, S., Yang, C. T., Chen, H. Y., & Ou, H. T. (2021) Valuing health states of people with type 2 diabetes: analyses of the nationwide representative linked databases. *Journal of Diabetes Investigation*. 2(9), 1749–1758.
+- Kuo, S., Yang, C. T., Chen, H. Y., & Ou, H. T. (2021) Valuing health states of people with type 2 diabetes: analyses of the nationwide representative linked databases. *Journal of Diabetes Investigation*. 12(9), 1749–1758.
 - Tan et al. (2024) Health state utility values ranges across varying stages and severity of type 2 diabetes-related complications: a systematic review. *PLOS ONE*. https://doi.org/10.1371/journal.pone.0297589
 - Wiviott, S.D. et al. (2019) Dapagliflozin and cardiovascular outcomes in type 2 diabetes (DECLARE-TIMI 58). *New England Journal of Medicine*, 380, 347–357.
 - McGuire, D.K. et al. (2021) Association of SGLT2 inhibitors with cardiovascular and kidney outcomes in patients with type 2 diabetes: a meta-analysis. *JAMA Cardiology*.6(2), 148-158.
