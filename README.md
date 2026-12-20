@@ -48,13 +48,13 @@ To run one set: `HR_SET <- "declare"` or `"pooled"`, then `source("R/analysis.R"
 
 **Strategies.**
 
-| | Standard care | Add-on                                                                                             |
-|---|---|----------------------------------------------------------------------------------------------------|
+| | Standard care   | Add-on                                                                                             |
+|---|-----------------|----------------------------------------------------------------------------------------------------|
 | Treatment | Background care | Dapagliflozin 10 mg once daily added to standard care                                              |
-| Effect on entering MVC | none | Hazard ratio 0.93 (0.84 to 1.03), DECLARE-TIMI 58 MACE                                             |
-| Effect on entering DKD | none | Hazard ratio 0.53 (0.43 to 0.66), DECLARE-TIMI 58 renal composite                                  |
-| Mortality transitions | unchanged | unchanged                                                                                          |
-| Alternative set | | Pooled SGLT2-inhibitor meta-analysis: MACE 0.90 (0.85 to 0.95); kidney outcomes 0.62 (0.56 to 0.7) |
+| Effect on entering MVC | none            | Hazard ratio 0.93 (0.84 to 1.03), DECLARE-TIMI 58 MACE                                             |
+| Effect on entering DKD | none            | Hazard ratio 0.53 (0.43 to 0.66), DECLARE-TIMI 58 renal composite                                  |
+| Mortality transitions | unchanged       | unchanged                                                                                          |
+| Alternative set | n/a             | Pooled SGLT2-inhibitor meta-analysis: MACE 0.90 (0.85 to 0.95); kidney outcomes 0.62 (0.56 to 0.7) |
 
 Hazard ratios are applied to rates, not probabilities: p' = 1 − (1 − p)^HR.
 
