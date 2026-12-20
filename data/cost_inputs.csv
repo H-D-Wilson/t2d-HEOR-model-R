@@ -1,0 +1,6 @@
+parameter,base,low,high,distribution,price_year,source
+cost_baseline_annual,645.11,585.1,683.1,gamma,2019/20,ASCEND reference patient 598 + 0.453 × 104 (female excess); hospital costs only
+cost_entry_MVC,6480.25,4060,9245.75,gamma,2012,"UKPDS 84 inpatient event-year, mean of MI/stroke/HF/amputation"
+cost_annual_MVC_incr,1386,884.75,2059.75,gamma,2012,"UKPDS 84 inpatient subsequent-year, same four events"
+cost_entry_DKD,20954,18171,23737,gamma,2019/20,"ASCEND excess hospital cost, ESRD event year"
+cost_annual_DKD_incr,20090,16729,23451,gamma,2019/20,"ASCEND excess hospital cost, ESRD subsequent years"

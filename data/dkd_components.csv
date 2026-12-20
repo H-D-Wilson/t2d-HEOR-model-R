@@ -1,0 +1,5 @@
+﻿component,criterion,annual_cost,cost_low,cost_high,decrement,dec_low,dec_high,source,
+stage3,GFR 45–59 with macroalbuminuria,346,159,532,0.03,0.02,0.039,ASCEND eGFR 45–59 (156) + albuminuria (190),
+stage3b,GFR 30–44 with albuminuria,841,527,1155,0.072,0.054,0.089,ASCEND eGFR <45 (651) + albuminuria (190),
+stage4_5,"GFR below 30, not on dialysis",651,417,886,0.08,0.051,0.108,ASCEND eGFR <45 (651),
+krt,Dialysis or transplant,20090,16729,23451,0.175,0.148,0.3,"ASCEND eGFR <45 (651) + ESRD subsequent-year (20,090); decrement: Bagust base, Kuo OLS low, Kuo Tobit high",

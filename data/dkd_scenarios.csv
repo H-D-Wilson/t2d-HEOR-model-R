@@ -1,0 +1,5 @@
+﻿scenario,krt_share
+low,0.01
+base,0.03
+mid,0.05
+stress,0.1

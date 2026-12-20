@@ -1,0 +1,3 @@
+﻿component,weight,cost_entry,cost_entry_low,cost_entry_high,cost_annual,cost_annual_low,cost_annual_high,decrement,dec_low,dec_high,source
+ihd,0.657,9767,7038,12696,1215,948,1531,0.09,0.042,0.126,UKPDS 84 MI (proxy for IHD); Clarke MI
+stroke,0.343,6805,3856,10278,1125,731,1622,0.164,0.105,0.222,UKPDS 84 stroke; Clarke stroke

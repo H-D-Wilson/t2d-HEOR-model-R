@@ -1,0 +1,15 @@
+﻿,Cost ,Maintainece cost,source,,,,annual  bounds,,,,Maintainece ,bounds
+MI ,6379,1154,"UKPDS 84, inpatient",,,,low,high,,,low,high
+Stroke,6805,1125,"UKPDS 84, inpatient",,,MI ,4290,8339,,MI ,871,1473
+Heart failure,3191,1473,"UKPDS 84, inpatient",MVC,,Stroke,3856,10278,,Stroke,731,1622
+amputation,9546,1792,"UKPDS 84, inpatient",,,Heart failure,1678,4903,,Heart failure,877,2201
+avg,6480.25,1386,"UKPDS 84, inpatient",,,amputation,6416,13463,,amputation,1060,2943
+,,,,,,avg,4060,9245.75,,avg,884.75,2059.75
+DKD,20 954 ,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+Inflation ,,,,,,,,,,,,
+,,,,,,,,,,,,
+"28,151.93",1.343511024,,,,,,,,,,,
+"£9,772.36 ",£1.51 ,,,,,,,,,,,

@@ -1,0 +1,2 @@
+﻿parameter,base,low,high,distribution,source
+baseline,0.892,0.791,0.999,beta,"Clarke 2002 (UKPDS 62), Tobit EQ-5D tariff: 0.814 + 0.547 × 0.148; range = ±1.96 × 0.053 (approximate)"
